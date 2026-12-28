@@ -6,7 +6,7 @@
 
 When archival silver-halide film scans or high-ISO low-light photographs are processed through 4K/8K generative restoration models, stochastic coarse grain is frequently misinterpreted as micro-surface detail and amplified into dense, connected **"worm" or "maze" artifacts** across smooth skin and out-of-focus bokeh. A common heuristic—pre-downscaling inputs to `1024 px` before upscaling—degrades small anatomical features and causes coarse grain to clump into blotches. We present **THUP PureFrame**, a deterministic pure-TypeScript pre-filtering pipeline running in `<60 MB` peak RAM inside 128 MB edge isolates: a three-guard dual-scale stochastic grain detector gates an $O(N)$ luminance-guided filter, passing clean photos through untouched while suppressing flat-zone high-frequency energy by **61%** and cheek worm-band FFT energy by **47%** at 4K.
 
-![PureFrame 4-way 1:1 4K pigeon eye and bokeh comparison](../assets/fig-01-pureframe-pigeon-4way.jpg)
+![THUP PureFrame — 4K archival portrait comparison (Baseline 4K vs With PureFrame)](../assets/fig-01-pureframe-portrait-ab.jpg)
 
 ---
 
@@ -14,9 +14,9 @@ When archival silver-halide film scans or high-ISO low-light photographs are pro
 
 Modern generative image models excel at synthesizing high-frequency textures from ambiguous low-level cues. On archival scans exhibiting strong stochastic silver-halide grain (especially 1940s–1970s high-speed 35 mm negatives):
 
-1. **Grain-to-Worm Amplification**: High-frequency pixel-to-pixel variance in flat midtones (cheeks, foreheads, out-of-focus backgrounds) is hallucinated into directional ridges and labyrinthine micro-contours during 4K/8K synthesis (leftmost panel above).
+1. **Grain-to-Worm Amplification**: High-frequency pixel-to-pixel variance in flat midtones (cheeks, foreheads, out-of-focus backgrounds) is hallucinated into directional ridges and labyrinthine micro-contours during 4K/8K synthesis (left panel above).
 2. **Why VLM Pre-Analysis Misses Grain**: Vision-language pre-analyzers typically ingest downsampled `1024–1600 px` JPEGs, where `1–2 px` stochastic grain is averaged out by resizing and DCT quantization—causing false negatives.
-3. **Why Naive Pre-Downscaling Fails**: Reducing input resolution to `1024 px` prior to 4K restoration (second panel above) destroys genuine micro-features—**notice how the pigeon's eye vanishes completely** while coarse grain merges into muddy blotches.
+3. **Why Naive Pre-Downscaling Fails**: Reducing input resolution to `1024 px` prior to 4K restoration (second panel in Figs. 1.2–1.5 below) smears coarse grain into muddy skin blotches, softens eye details, and in low-contrast regions can erase tiny anatomical features outright.
 4. **Why Gaussian Blur & Conventional NLM Underperform**: Isotropic Gaussian blur softens eyelashes, irises, and knitwear; Non-Local Means (NLM) is computationally expensive in pure JS and frequently produces painterly flat patches ("oil-paint banding") across foreheads.
 
 ---
@@ -60,13 +60,21 @@ All variants below were executed on the identical 4K generative route (`4992×33
 | **PureFrame Pre-Filter Only** *(identical prompt)* | `0.49` | 8.22 MB | `3.19` (**-61%**) | `1474.8` (**-65%**) | Worm texture cleared; eyes, feathers & knitwear sharper |
 | **PureFrame + Cooperative Denoise Prompt** | `0.37` | 7.71 MB | **`2.88` (-65%)** | **`1398.9` (-66%)** | Cleanest natural skin & creamy bokeh; 100% identity lock |
 
-### 3.2 Skin & Eyelash 1:1 4K Crop
+### 3.2 Facial Features & Knitwear 4-Way 1:1 4K Crop
+![PureFrame 4-way 1:1 4K eyes and knitwear comparison](../assets/fig-01-pureframe-eyes-4way.jpg)
+
+### 3.3 Skin & Eyelash 1:1 4K Crop
 ![PureFrame 4-way 1:1 4K skin and eyelash comparison](../assets/fig-01-pureframe-skin-4way.jpg)
 
-### 3.3 Adaptive Tier Detail Lock (Iris Catchlights & Knitwear)
+### 3.4 Adaptive Tier Detail Lock (Iris Catchlights & Knitwear)
 Even at the strongest 3-pass silver-halide suppression tier, edge-variance gating locks eye contours, iris catchlights, and knit-cap fibers without bilateral halos:
 
 ![PureFrame tier comparison on eyes and knitwear](../assets/fig-01-pureframe-detail-lock.jpg)
+
+### 3.5 Supplementary Bokeh & Fine-Detail Check (Background Pigeon)
+In secondary background regions with low-contrast plumage against smooth bokeh, naive `1024 px` downscaling even erases the pigeon's eye (with minor re-framing drift), whereas PureFrame preserves crisp plumage and smooths background bokeh cleanly:
+
+![PureFrame 4-way 1:1 4K pigeon eye and bokeh comparison](../assets/fig-01-pureframe-pigeon-4way.jpg)
 
 ---
 

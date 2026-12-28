@@ -4,7 +4,7 @@
 
 [English](./README.md) · [简体中文](./README.zh-CN.md) · [Try THUP.AI Live](https://thup.ai) · [Restoration Gallery](https://thup.ai/en/gallery)
 
-![THUP PureFrame — 4K Worm-Artifact Suppression vs. Naive Downscaling](./assets/fig-01-pureframe-pigeon-4way.jpg)
+![THUP PureFrame — 4K Archival Portrait Comparison (Without vs. With PureFrame)](./assets/fig-01-pureframe-portrait-ab.jpg)
 
 ---
 
@@ -38,8 +38,8 @@ This repository documents six controlled imaging engineering studies—ordered b
 
 ## Visual Highlights
 
-### 1. THUP PureFrame: 4K Skin Texture & Eyelash Fidelity ([Note 01](./notes/01-pureframe-guided-grain-suppression.md))
-![PureFrame 4-way 1:1 4K skin and eyelash crop](./assets/fig-01-pureframe-skin-4way.jpg)
+### 1. THUP PureFrame: 4-Way Eyes, Skin & Knitwear Fidelity ([Note 01](./notes/01-pureframe-guided-grain-suppression.md))
+![PureFrame 4-way 1:1 4K eyes and knitwear crop](./assets/fig-01-pureframe-eyes-4way.jpg)
 
 ### 2. Pure-TS 2D FFT Spectral Descreening vs. Pad+Mask Prompting ([Note 02](./notes/02-edge-2d-fft-spectral-descreening.md))
 ![2D FFT pre-descreen vs pad and mask at 4K](./assets/fig-02-fft-vs-pad-4k.jpg)

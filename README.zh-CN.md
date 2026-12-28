@@ -4,7 +4,7 @@
 
 [English](./README.md) · [简体中文](./README.zh-CN.md) · [在线体验 THUP.AI](https://thup.ai) · [修复案例馆](https://thup.ai/zh/gallery)
 
-![THUP PureFrame — 4K 蠕虫纹抑制与朴素预缩图对比](./assets/fig-01-pureframe-pigeon-4way.jpg)
+![THUP PureFrame — 4K 档案人像对比（关闭 vs 开启 PureFrame）](./assets/fig-01-pureframe-portrait-ab.jpg)
 
 ---
 
@@ -38,8 +38,8 @@
 
 ## 核心视觉实测精选
 
-### 1. THUP PureFrame：4K 肤质纹理与睫毛保真度（[技术笔记 01](./notes/zh-CN/01-pureframe-guided-grain-suppression.md)）
-![PureFrame 四联 1:1 4K 脸颊肤质与睫毛对照](./assets/fig-01-pureframe-skin-4way.jpg)
+### 1. THUP PureFrame：4K 眼神光、肤质与毛线织纹四联对照（[技术笔记 01](./notes/zh-CN/01-pureframe-guided-grain-suppression.md)）
+![PureFrame 四联 1:1 4K 眼神与针织细节对照](./assets/fig-01-pureframe-eyes-4way.jpg)
 
 ### 2. 纯 TS 2D FFT 频域去网点 vs. 留白蒙版提示词（[技术笔记 02](./notes/zh-CN/02-edge-2d-fft-spectral-descreening.md)）
 ![2D FFT 预处理单图 4K vs 7% 留白蒙版对比](./assets/fig-02-fft-vs-pad-4k.jpg)
