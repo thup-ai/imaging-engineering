@@ -4,7 +4,7 @@
 
 [English](./README.md) · [简体中文](./README.zh-CN.md) · [在线体验 THUP.AI](https://thup.ai) · [修复案例馆](https://thup.ai/zh/gallery)
 
-![THUP PureFrame — 4K 档案人像对比（关闭 vs 开启 PureFrame）](./assets/fig-01-pureframe-portrait-ab.jpg)
+![THUP PureFrame — 1950 母婴老照片 1:1 4K 对比（平区异常纹理能量 -56.9%）](./assets/fig-01-pureframe-newborn-1950.jpg)
 
 ---
 
@@ -27,7 +27,7 @@
 
 | 编号 | 专题 | 核心工程结论 | English | 简体中文 |
 | :---: | :--- | :--- | :---: | :---: |
-| **01** | **THUP PureFrame：4K 生成式放大蠕虫纹的抑制方法** | 三重护栏双尺度中灰平区噪点门控 + 纯 TS $O(N)$ 亮度引导滤波（128 MB 边缘隔离环境峰值 <60 MB），全图平区高频下降 **61%**、脸颊蠕虫频段 FFT 能量下降 **47%**，同时证伪简单 1024 px 预缩图方案。 | [Read](./notes/01-pureframe-guided-grain-suppression.md) | [阅读](./notes/zh-CN/01-pureframe-guided-grain-suppression.md) |
+| **01** | **THUP PureFrame：4K 生成式放大蠕虫纹的抑制方法** | 缩放前原生像素三重护栏噪声门控 + 纯 TS **4.2 MP 零缩放因果光环分带 $O(N)$ 引导滤波**（128 MB 边缘隔离环境峰值 `<= 52 MB`、分带 `0.0 px` 零接缝），5 张重颗粒档案 4K 平区高频下降 **18%–57%**（脸颊蠕虫频段 FFT **-65%**、4K 体积缩减 **4%–25%**），干净原片零改动直出。 | [Read](./notes/01-pureframe-guided-grain-suppression.md) | [阅读](./notes/zh-CN/01-pureframe-guided-grain-suppression.md) |
 | **02** | **128 MB 边缘隔离环境下的纯 TS 二维 FFT 频域去网点** | 2D 晶格双星检测（~15 ms）+ `R + iG` 复数通道打包（3 通道仅需 2 次 FFT，2048 px 峰值 <45 MB），在丝绸压纹相纸上显著优于留白蒙版去网点，零构图偏移且耗时降低 **28%**（70 s vs. 97 s）。 | [Read](./notes/02-edge-2d-fft-spectral-descreening.md) | [阅读](./notes/zh-CN/02-edge-2d-fft-spectral-descreening.md) |
 | **03** | **单图 3D 视角合成中的背景像素锁定先验解耦** | 移除锁像素表述并按模型家族动态编译带符号 3D 视差几何，使同一扩散模型从“仅雕像旋转、大厅静止”跃升为完整建筑空间联动环绕。 | [Read](./notes/03-full-scene-3d-camera-orbit.md) | [阅读](./notes/zh-CN/03-full-scene-3d-camera-orbit.md) |
 | **04** | **打破高分辨率图生图修复中的 1:1 像素网格直抄惯性** | 同模型同提示词对照实验证明：通过临时中性灰留白 + 二值蒙版打破 1:1 像素对齐，可彻底消除残留的跨眼白划痕与旧报纸半色调白点。 | [Read](./notes/04-grid-alignment-copy-inertia.md) | [阅读](./notes/zh-CN/04-grid-alignment-copy-inertia.md) |
@@ -38,7 +38,9 @@
 
 ## 核心视觉实测精选
 
-### 1. THUP PureFrame：4K 眼神光、肤质与毛线织纹四联对照（[技术笔记 01](./notes/zh-CN/01-pureframe-guided-grain-suppression.md)）
+### 1. THUP PureFrame：1880s 肖像卡去斑（-56.2%）与 4K 四联消融对照（[技术笔记 01](./notes/zh-CN/01-pureframe-guided-grain-suppression.md)）
+![THUP PureFrame — 1880s 馆藏肖像卡 1:1 4K 对比](./assets/fig-01-pureframe-cabinet-1880s.jpg)
+
 ![PureFrame 四联 1:1 4K 眼神与针织细节对照](./assets/fig-01-pureframe-eyes-4way.jpg)
 
 ### 2. 纯 TS 2D FFT 频域去网点 vs. 留白蒙版提示词（[技术笔记 02](./notes/zh-CN/02-edge-2d-fft-spectral-descreening.md)）

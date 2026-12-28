@@ -4,7 +4,7 @@
 
 [English](./README.md) · [简体中文](./README.zh-CN.md) · [Try THUP.AI Live](https://thup.ai) · [Restoration Gallery](https://thup.ai/en/gallery)
 
-![THUP PureFrame — 4K Archival Portrait Comparison (Without vs. With PureFrame)](./assets/fig-01-pureframe-portrait-ab.jpg)
+![THUP PureFrame — 1950 Mother & Infant 1:1 4K Comparison (-56.9% flat-zone energy)](./assets/fig-01-pureframe-newborn-1950.jpg)
 
 ---
 
@@ -27,7 +27,7 @@ This repository documents six controlled imaging engineering studies—ordered b
 
 | # | Study | Key Technical Finding | English | 简体中文 |
 | :---: | :--- | :--- | :---: | :---: |
-| **01** | **THUP PureFrame: Mitigating High-Frequency Worm Artifacts in 4K Generative Upscaling** | Three-guard dual-scale midtone noise gating + pure-TS $O(N)$ luminance-guided filtering (<60 MB RAM in 128 MB edge isolates) cuts flat-zone high-frequency energy by **61%** and cheek worm-band FFT energy by **47%**—while disproving naive 1024 px pre-downscaling. | [Read](./notes/01-pureframe-guided-grain-suppression.md) | [阅读](./notes/zh-CN/01-pureframe-guided-grain-suppression.md) |
+| **01** | **THUP PureFrame: Mitigating High-Frequency Worm Artifacts in 4K Generative Upscaling** | Pre-resize native-pixel 3-guard noise gating + pure-TS **4.2 MP zero-downscale causal-halo striped $O(N)$ guided filter** (`<= 52 MB` peak RAM in 128 MB edge isolates, `0.0 px` strip seam) cuts flat-zone high-frequency energy by **18%–57%** across 5 archival 4K scans (cheek worm-band FFT **-65%**, JPEG size **-4% to -25%**) while keeping clean scans untouched. | [Read](./notes/01-pureframe-guided-grain-suppression.md) | [阅读](./notes/zh-CN/01-pureframe-guided-grain-suppression.md) |
 | **02** | **Edge-Native 2D FFT Spectral Descreening for Halftone and Embossed Paper Prints** | 2D lattice twin-star detection (~15 ms) + `R + iG` complex channel packing (2 FFTs for 3 RGB channels, <45 MB RAM at 2048 px) outperforms prompt/mask descreening on 1970s silk paper with exact 1:1 framing and **28% lower latency** (70 s vs. 97 s). | [Read](./notes/02-edge-2d-fft-spectral-descreening.md) | [阅读](./notes/zh-CN/02-edge-2d-fft-spectral-descreening.md) |
 | **03** | **Decoupling Background Pixel-Lock Priors in Single-Image 3D Viewpoint Synthesis** | Eliminating "frozen scene" pixel-lock phrasing & compiling family-specific signed 3D parallax geometry turns a static-background turntable failure into full-scene architectural orbit across distinct model families. | [Read](./notes/03-full-scene-3d-camera-orbit.md) | [阅读](./notes/zh-CN/03-full-scene-3d-camera-orbit.md) |
 | **04** | **Breaking 1:1 Pixel-Grid Copy Inertia in High-Resolution Image-to-Image Restoration** | Controlled full-bleed ablations prove that decoupling 1:1 pixel-grid alignment via temporary neutral border padding + binary mask extraction resolves persistent cross-eye scratches and newspaper halftone pinholes under an identical model and prompt. | [Read](./notes/04-grid-alignment-copy-inertia.md) | [阅读](./notes/zh-CN/04-grid-alignment-copy-inertia.md) |
@@ -38,7 +38,9 @@ This repository documents six controlled imaging engineering studies—ordered b
 
 ## Visual Highlights
 
-### 1. THUP PureFrame: 4-Way Eyes, Skin & Knitwear Fidelity ([Note 01](./notes/01-pureframe-guided-grain-suppression.md))
+### 1. THUP PureFrame: 1880s Cabinet Portrait (-56.2%) & 4-Way Naive-1024px Ablation ([Note 01](./notes/01-pureframe-guided-grain-suppression.md))
+![THUP PureFrame — 1880s–90s Cabinet Card Portrait 1:1 4K Comparison](./assets/fig-01-pureframe-cabinet-1880s.jpg)
+
 ![PureFrame 4-way 1:1 4K eyes and knitwear crop](./assets/fig-01-pureframe-eyes-4way.jpg)
 
 ### 2. Pure-TS 2D FFT Spectral Descreening vs. Pad+Mask Prompting ([Note 02](./notes/02-edge-2d-fft-spectral-descreening.md))
