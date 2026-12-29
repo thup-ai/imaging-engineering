@@ -54,14 +54,20 @@
 
 ---
 
-## 配套 MIT 开源库
+## 配套 MIT 开源库与 MCP
 
-从上述生产管线中抽离的两个零依赖纯 TypeScript 基础包已独立开源：
+从上述生产管线中抽离的零依赖纯 TypeScript 基础包与 Agent 接入工具均已独立开源：
 
+- **[`@thup-ai/mcp`](https://github.com/thup-ai/thup-mcp)** — 面向 Claude Code / Cursor / Codex 的官方快速修复 MCP 服务与 Agent Skill（本地离线检图 + 云端 2K/4K 快速修复）。
+- **[`@thup-ai/spot-heal`](https://github.com/thup-ai/spot-heal)** — 纯 TS 4K 污点修复画笔与仿制图章引擎（Telea FMM + Criminisi + 红黑 SOR 泊松融合，4K 下约 40 ms）。
 - **[`@thup-ai/before-after-align`](https://github.com/thup-ai/before-after-align)** — 面向 AI 修图对比滑块的色彩无关亚像素边缘配准内核。
 - **[`@thup-ai/edge-genai-image-io`](https://github.com/thup-ai/edge-genai-image-io)** — 128 MB 边缘 Worker 零 OOM 流式提取 64 MB Base64 JSON 图像（支持自动丢弃 Gemini 思考草稿）与 <300 KB 4K PNG 蒙版流式互转。
 
 ---
+
+## 创作者与媒体素材授权（CC BY 4.0）
+
+欢迎视频博主、技术作者、评测媒体直接引用与二次剪辑 [`assets/`](./assets/) 下的 1:1 4K 对比图（**允许用于商业变现内容**），按 [CC BY 4.0](./LICENSE) 署名 **THUP.AI** 并附上 `https://thup.ai` 即可，无需额外申请授权。
 
 ## 样片授权与许可
 

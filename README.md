@@ -54,14 +54,20 @@ This repository documents six controlled imaging engineering studies—ordered b
 
 ---
 
-## Companion Open-Source Libraries (MIT)
+## Companion Open-Source Libraries & MCP (MIT)
 
-Two production modules extracted from these pipelines are published as standalone zero-dependency TypeScript packages:
+Production modules extracted from these pipelines are published as standalone zero-dependency TypeScript packages:
 
+- **[`@thup-ai/mcp`](https://github.com/thup-ai/thup-mcp)** — Official Quick Restore MCP server & Agent Skill for Claude Code, Cursor, and Codex (free offline inspection + hosted 2K/4K Quick Restore).
+- **[`@thup-ai/spot-heal`](https://github.com/thup-ai/spot-heal)** — Pure-TS 4K Spot Healing Brush & Clone Stamp engine (Telea FMM + Criminisi exemplar + warm-started Red-Black SOR Poisson, ~40 ms at 4K).
 - **[`@thup-ai/before-after-align`](https://github.com/thup-ai/before-after-align)** — Pure-TS Sobel edge-pyramid sub-pixel registration for before/after comparison UIs.
 - **[`@thup-ai/edge-genai-image-io`](https://github.com/thup-ai/edge-genai-image-io)** — Zero-buffering Base64 JSON stream extraction (with automatic Gemini thinking-draft discard) and <300 KB streaming 4K PNG mask transcoding for 128 MB edge workers.
 
 ---
+
+## Creator & Media Kit (CC BY 4.0)
+
+Making a video, tutorial, benchmark article, or social thread about AI photo restoration or **THUP PureFrame**? You are welcome to reuse, crop, and edit any 1:1 comparison figure in [`assets/`](./assets/)—including in monetized content—under [CC BY 4.0](./LICENSE). Simply credit **THUP.AI** and link `https://thup.ai`; no separate permission is needed.
 
 ## Archival Image Attributions & License
 
