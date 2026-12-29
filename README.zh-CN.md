@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/thup-hero-banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/thup-hero-banner-light.svg" />
-    <img alt="THUP.AI — 影像工程技术笔记" src="./assets/thup-hero-banner-dark.svg" width="100%" />
+    <img alt="THUP.AI — 影像工程技术笔记" src="./assets/thup-hero-banner-light.svg" width="100%" />
   </picture>
 </p>
 
