@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/thup-hero-banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/thup-hero-banner-light.svg" />
+    <img alt="THUP.AI — Imaging Engineering Notes" src="./assets/thup-hero-banner-dark.svg" width="100%" />
+  </picture>
+</p>
+
 # THUP.AI Imaging Engineering Notes
 
 **Empirical failure-mode analyses, deterministic DSP methods, and controlled ablations from building archival-grade 4K/8K photo restoration and single-image 3D viewpoint synthesis at [THUP.AI](https://thup.ai).**

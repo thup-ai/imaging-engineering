@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/thup-hero-banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/thup-hero-banner-light.svg" />
+    <img alt="THUP.AI — 影像工程技术笔记" src="./assets/thup-hero-banner-dark.svg" width="100%" />
+  </picture>
+</p>
+
 # THUP.AI 影像工程技术笔记
 
 **来自 [THUP.AI](https://thup.ai) 档案级 4K/8K 老照片修复与单图 3D 视角合成生产管线的失效模式分析、确定性图像 DSP 算法与控制变量实测。**
