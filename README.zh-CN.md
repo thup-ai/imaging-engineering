@@ -54,14 +54,14 @@
 
 ---
 
-## 配套 MIT 开源库与 MCP
+## 开源主力仓库与内置引擎（MIT）
 
-从上述生产管线中抽离的零依赖纯 TypeScript 基础包与 Agent 接入工具均已独立开源：
+从上述生产管线中抽离的全部零依赖纯 TypeScript 基础引擎与 MCP 助手，统一集成在主力仓库 **[`thup-ai/thup-mcp`](https://github.com/thup-ai/thup-mcp)**（`@thup-ai/mcp`）：
 
-- **[`@thup-ai/mcp`](https://github.com/thup-ai/thup-mcp)** — 面向 Claude Code / Cursor / Codex 的官方快速修复 MCP 服务与 Agent Skill（本地离线检图 + 云端 2K/4K 快速修复）。
-- **[`@thup-ai/spot-heal`](https://github.com/thup-ai/spot-heal)** — 纯 TS 4K 污点修复画笔与仿制图章引擎（Telea FMM + Criminisi + 红黑 SOR 泊松融合，4K 下约 40 ms）。
-- **[`@thup-ai/before-after-align`](https://github.com/thup-ai/before-after-align)** — 面向 AI 修图对比滑块的色彩无关亚像素边缘配准内核。
-- **[`@thup-ai/edge-genai-image-io`](https://github.com/thup-ai/edge-genai-image-io)** — 128 MB 边缘 Worker 零 OOM 流式提取 64 MB Base64 JSON 图像（支持自动丢弃 Gemini 思考草稿）与 <300 KB 4K PNG 蒙版流式互转。
+- **[`@thup-ai/mcp`](https://github.com/thup-ai/thup-mcp)** — 面向 AGY / Claude Code / Cursor / Codex / DSH 的交互式老照片修复助手与 Agent Skill（完全免费宿主内置模式 + 前后滑动对比 + 可选 2K/4K 云端管线）。
+- **`@thup-ai/mcp/spot-heal`** — 纯 TS 4K 污点修复画笔与仿制图章引擎（Telea FMM + Criminisi + 红黑 SOR 泊松融合，4K 下约 40 ms）。
+- **`@thup-ai/mcp/align`** — 面向 AI 修图对比滑块的色彩无关亚像素边缘配准内核。
+- **`@thup-ai/mcp/edge-io`** — 128 MB 边缘 Worker 零 OOM 流式提取 64 MB Base64 JSON 图像（支持自动丢弃 Gemini 思考草稿）与 <300 KB 4K PNG 蒙版流式互转。
 
 ---
 

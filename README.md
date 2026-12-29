@@ -54,14 +54,14 @@ This repository documents six controlled imaging engineering studies—ordered b
 
 ---
 
-## Companion Open-Source Libraries & MCP (MIT)
+## Flagship Open-Source Repository & Bundled Engines (MIT)
 
-Production modules extracted from these pipelines are published as standalone zero-dependency TypeScript packages:
+All production TypeScript modules extracted from these pipelines live together in our flagship repository **[`thup-ai/thup-mcp`](https://github.com/thup-ai/thup-mcp)** (`@thup-ai/mcp`, zero runtime dependencies):
 
-- **[`@thup-ai/mcp`](https://github.com/thup-ai/thup-mcp)** — Official Quick Restore MCP server & Agent Skill for Claude Code, Cursor, and Codex (free offline inspection + hosted 2K/4K Quick Restore).
-- **[`@thup-ai/spot-heal`](https://github.com/thup-ai/spot-heal)** — Pure-TS 4K Spot Healing Brush & Clone Stamp engine (Telea FMM + Criminisi exemplar + warm-started Red-Black SOR Poisson, ~40 ms at 4K).
-- **[`@thup-ai/before-after-align`](https://github.com/thup-ai/before-after-align)** — Pure-TS Sobel edge-pyramid sub-pixel registration for before/after comparison UIs.
-- **[`@thup-ai/edge-genai-image-io`](https://github.com/thup-ai/edge-genai-image-io)** — Zero-buffering Base64 JSON stream extraction (with automatic Gemini thinking-draft discard) and <300 KB streaming 4K PNG mask transcoding for 128 MB edge workers.
+- **[`@thup-ai/mcp`](https://github.com/thup-ai/thup-mcp)** — Interactive Photo Restoration MCP server & Agent Skill for AGY, Claude Code, Cursor, Codex & DSH (Free Host-Native Mode + Before/After slider + optional 2K/4K cloud pipeline).
+- **`@thup-ai/mcp/spot-heal`** — Pure-TS 4K Spot Healing Brush & Clone Stamp engine (Telea FMM + Criminisi exemplar + warm-started Red-Black SOR Poisson, ~40 ms at 4K).
+- **`@thup-ai/mcp/align`** — Pure-TS Sobel edge-pyramid sub-pixel registration for before/after comparison UIs.
+- **`@thup-ai/mcp/edge-io`** — Zero-buffering Base64 JSON stream extraction (with automatic Gemini thinking-draft discard) and <300 KB streaming 4K PNG mask transcoding for 128 MB edge workers.
 
 ---
 
