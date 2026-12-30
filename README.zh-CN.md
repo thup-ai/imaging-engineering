@@ -46,10 +46,14 @@
 
 ## 核心视觉实测精选
 
-### 1. THUP PureFrame：1880s 肖像卡去斑（-56.2%）与 4K 四联消融对照（[技术笔记 01](./notes/zh-CN/01-pureframe-guided-grain-suppression.md)）
+### 1. THUP PureFrame (v1.1)：1880s 肖像卡去斑（-56.2%）、暗部彩噪补盲与 191 图实测分布（[技术笔记 01](./notes/zh-CN/01-pureframe-guided-grain-suppression.md)）
 ![THUP PureFrame — 1880s 馆藏肖像卡 1:1 4K 对比](./assets/fig-01-pureframe-cabinet-1880s.jpg)
 
 ![PureFrame 四联 1:1 4K 眼神与针织细节对照](./assets/fig-01-pureframe-eyes-4way.jpg)
+
+![THUP PureFrame v1.1 — 2005 烛光暗部彩噪补盲守卫 1:1 对照](./assets/fig-01-pureframe-v11-dark-chroma.jpg)
+
+![THUP PureFrame v1.1 — 191 张生产档案图回归分布与尺度自适应守卫](./assets/fig-01-pureframe-v11-191-benchmark.jpg)
 
 ### 2. 纯 TS 2D FFT 频域去网点 vs. 留白蒙版提示词（[技术笔记 02](./notes/zh-CN/02-edge-2d-fft-spectral-descreening.md)）
 ![2D FFT 预处理单图 4K vs 7% 留白蒙版对比](./assets/fig-02-fft-vs-pad-4k.jpg)

@@ -46,10 +46,14 @@ This repository documents six controlled imaging engineering studies—ordered b
 
 ## Visual Highlights
 
-### 1. THUP PureFrame: 1880s Cabinet Portrait (-56.2%) & 4-Way Naive-1024px Ablation ([Note 01](./notes/01-pureframe-guided-grain-suppression.md))
+### 1. THUP PureFrame (v1.1): 1880s Cabinet Portrait (-56.2%), Dark-Shadow Chroma Guard & 191-Photo Benchmark ([Note 01](./notes/01-pureframe-guided-grain-suppression.md))
 ![THUP PureFrame — 1880s–90s Cabinet Card Portrait 1:1 4K Comparison](./assets/fig-01-pureframe-cabinet-1880s.jpg)
 
 ![PureFrame 4-way 1:1 4K eyes and knitwear crop](./assets/fig-01-pureframe-eyes-4way.jpg)
+
+![THUP PureFrame v1.1 — Dark-Shadow Chroma Guard on 2005 Candlelight Portrait](./assets/fig-01-pureframe-v11-dark-chroma.jpg)
+
+![THUP PureFrame v1.1 — 191-Photo Production Regression & Scale-Adaptive Guards](./assets/fig-01-pureframe-v11-191-benchmark.jpg)
 
 ### 2. Pure-TS 2D FFT Spectral Descreening vs. Pad+Mask Prompting ([Note 02](./notes/02-edge-2d-fft-spectral-descreening.md))
 ![2D FFT pre-descreen vs pad and mask at 4K](./assets/fig-02-fft-vs-pad-4k.jpg)
