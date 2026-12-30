@@ -120,9 +120,52 @@ In secondary background regions with low-contrast plumage against smooth bokeh, 
 
 ---
 
-## 5. Production Integration
+## 5. Production Field Update (v1.1): Blind-Spot Guards, Small-Face Protection & Conservative Boundaries
 
-**THUP PureFrame** is enabled in `Auto` mode by default across all photo restoration pipelines at **[THUP.AI](https://thup.ai)**—preserving clean scans bit-for-bit while automatically protecting 4K/8K restorations of grainy archival film.
+Deploying v1.0 across real-world uploads and a **191-photo production archival regression suite** (`111` full-size scans `>= 900 px` + `80` thumbnails `< 900 px`) surfaced two distinct blind spots in the original midtone-only 1×/2× detector—along with a critical failure mode when explicit filtering is applied to low-resolution portraits.
+
+### 5.1 Blind Spot A: Extreme Low-Light Dark-Shadow Chroma Speckle
+In dim candlelight or night scenes where **≥30% of `16×16` blocks fall below luminance `45`**, early-digital high-ISO magenta/green chroma noise concentrates inside shadows (`Y <= 60`). Because v1.0 restricted `midStd15` to midtone blocks (`[35, 220]`), dark scenes such as a 2005 candlelight birthday portrait (`darkFrac = 0.72`, `midStd15 = 3.00 < 3.6`) slipped past the midtone gate despite heavy visible shadow speckle.
+
+- **Guard 2B — Dark-Pixel Cb/Cr Immerkaer Gate**: Activated only when `longEdge >= 900`, `darkFrac >= 0.30`, and `hfScore >= 1.6`, measuring zero-allocation 3×3 Immerkaer chroma noise (`max(Cb, Cr)`) strictly over dark pixels (`Y <= 60`). Across clean dark/indoor archival photos, `darkChromaImm` stays at `0.00–0.27`, whereas genuine high-ISO candlelight noise hits `0.47+`. Calibrating `Light >= 0.42` / `Strong >= 0.75` leaves **>55% safety headroom** above every clean dark scene.
+
+![THUP PureFrame v1.1 — Dark-Shadow Chroma Guard on 2005 Candlelight Portrait](../assets/fig-01-pureframe-v11-dark-chroma.jpg)
+
+### 5.2 Blind Spot B: Upscaled Low-Bitrate JPEG Blockiness (`4×` Scale + `8×8` DCT Boundaries)
+A second class of real uploads—vintage photos heavily compressed at low JPEG bitrate and later upscaled to `>= 900 px` (for example, `1440×1049` at just `169 KB`, `0.90 bpp`)—exhibits blotchy `3–5 px` clusters and `8×8` block boundaries while appearing artificially smooth at `1×`/`2×` pixel scale (`imm1 = 0.40`, `imm2 = 1.02`, `hfScore = 1.38 < 1.6`).
+
+- **Guard 2C — Coarse-to-Fine Scale Ratio + `8×8` Block Boundary Gate**: Runs *only* when neither midtone nor dark-chroma triggered (`longEdge >= 900`). It computes a `4×` area-downscaled Immerkaer estimate ($\mathrm{imm}_4$) in `0.3 ms` and short-circuits clean scans immediately unless **all three** hold:
+
+$$\mathrm{imm}_4 \ge 2.8, \qquad \frac{\mathrm{imm}_4}{\max(\mathrm{imm}_1,\; 0.25)} \ge 5.0, \qquad \mathrm{blkR} = \max(\mathrm{hBlkR},\; \mathrm{vBlkR}) \ge 1.25$$
+
+where $\mathrm{hBlkR}$ and $\mathrm{vBlkR}$ measure the mean luminance gradient across `8×8` block boundaries (`x mod 8 == 7`, `y mod 8 == 7`) divided by interior gradients (escalating to `Strong` at `blkR >= 1.30` and `imm4 >= 3.0`). Across all 191 real archival inputs, this guard isolates the upscaled low-bitrate outlier (`ratio = 8.05×`, `blkR = 1.309`, `imm4 = 3.22` — **+76% margin** above the highest clean scan at `4.58×`) with **0 / 190 false positives**.
+
+### 5.3 Scale-Adaptive Radius Guard (`< 900 px`): Preventing Pre-Upscale Facial Drift
+While `Auto` already skips `< 900 px` thumbnails, explicit user overrides (`Light` / `Strong`) originally applied the full `>= 900 px` kernel (`r = 6, 4, 3`, a `13×13 px` spatial window over 3 passes). Controlled testing on a `380×277` portrait crop revealed a severe failure mode: when a face spans only ~55 px, a `13×13 px` window bridges entire eyelids, eyebrows, and mouth corners—flattening micro-anatomy before 4K synthesis and forcing the generative model to hallucinate altered facial identity. Re-running the **identical `Strong` filter** on the full `1440×1049` scan (`14.3×` larger facial area) eliminated all noise while locking exact facial likeness (`<= 0.26 px` sub-pixel pupil shift).
+
+PureFrame v1.1 therefore enforces a **Scale-Adaptive Radius Guard** on `< 900 px` working inputs:
+
+$$s = \mathrm{clamp}\!\left(\frac{\max(W, H)}{900},\; 0.35,\; 1.0\right), \qquad r_{\mathrm{eff}} = \max\!\bigl(1,\; \mathrm{round}(r \cdot s)\bigr)$$
+
+capping `Strong` at 2 passes and clamping $\sigma \le 5.5$ (`4.2` for `Light`) below `900 px`, while leaving all `>= 900 px` restorations **bit-for-bit unchanged**.
+
+### 5.4 191-Photo Regression Summary & Why We Refuse Aggressive Global Filtering
+
+![THUP PureFrame v1.1 — 191-Photo Production Regression & Scale-Adaptive Guards](../assets/fig-01-pureframe-v11-191-benchmark.jpg)
+
+| Corpus Subset | Count | Auto Triggered | Breakdown / Outcome |
+| :--- | :---: | :---: | :--- |
+| **Full-Size Archival Scans (`>= 900 px`)** | `111` | **`33` (`29.7%`)** | `31` Midtone Grain + `1` Dark-Shadow Chroma + `1` Upscaled JPEG Block; **`78` (`70.3%`) skipped bit-for-bit** |
+| **Thumbnails & Small Crops (`< 900 px`)** | `80` | **`0` (`0.0%`)** | `100%` protected by resolution floor in `Auto`; explicit modes route through Scale-Adaptive Radius Guard |
+| **Combined Production Corpus** | **`191`** | **`33`** | **`0 / 190` blind-spot false positives** · `0.3 ms` clean fast-path · `0` extra AI or storage calls |
+
+**Why PureFrame stays conservative rather than filtering every photo**: Pre-filtering before 4K synthesis is a double-edged sword. Inspecting the borderline scans intentionally skipped just below threshold (`midStd15 = 3.1–3.6`) reveals weathered street signage typography, small-face group portraits, and fine-striped fabrics. Aggressively lowering thresholds to chase "cleaner" flat zones risks softening small faces (inducing generative identity drift), blurring historical lettering, and flattening delicate textiles. In archival restoration, **identity and detail fidelity always outrank smoothness**.
+
+---
+
+## 6. Production Integration
+
+**THUP PureFrame v1.1** is enabled in `Auto` mode by default across all photo restoration pipelines at **[THUP.AI](https://thup.ai)**—preserving clean scans bit-for-bit while automatically protecting 4K/8K restorations of grainy archival film, dark high-ISO scenes, and heavily compressed upscaled JPEGs.
 
 - **Try live**: [https://thup.ai](https://thup.ai)
 - **Next Note**: [Note 02 — Edge-Native 2D FFT Spectral Descreening in 128 MB Isolates](./02-edge-2d-fft-spectral-descreening.md)
